@@ -10,7 +10,7 @@ const favoriteRoutes = require("./routes/favoriteRoutes");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
-const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:3000")
+const allowedOrigins = (process.env.CLIENT_ORIGIN || "https://recipefinder-api-yars.onrender.com")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
@@ -44,16 +44,30 @@ app.get("/api/health", (_request, response) => {
 });
 app.get("/api/health/supabase", async (_request, response) => {
   try {
-    const { error } = await requireSupabase()
+    const { data, error } = await requireSupabase()
       .from("recipes")
       .select("id", { head: true, count: "exact" });
+
     if (error) {
-      response.status(503).json({ status: "unavailable", error: error.message });
+      console.error("Supabase database error:", error);
+      response.status(503).json({
+        status: "unavailable",
+        error: error.message || "Unknown database error",
+        code: error.code || null,
+        details: error.details || null,
+        hint: error.hint || null
+      });
       return;
     }
+
     response.json({ status: "connected" });
   } catch (error) {
-    response.status(503).json({ status: "unavailable", error: error.message });
+    console.error("Supabase connection error:", error);
+
+    response.status(503).json({
+      status: "unavailable",
+      error: error.message || String(error)
+    });
   }
 });
 app.use("/api/recipes", recipeRoutes);
