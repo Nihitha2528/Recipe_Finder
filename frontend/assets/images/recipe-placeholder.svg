@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" fill="none">
+  <rect width="900" height="520" rx="28" fill="#E9EDE2"/>
+  <circle cx="450" cy="260" r="152" fill="#F8F7F2" stroke="#D8DFD2" stroke-width="14"/>
+  <circle cx="450" cy="260" r="118" fill="#E6E9D9"/>
+  <path d="M398 304c-37-51-17-106 19-130 19 41 19 82-19 130Z" fill="#71916A"/>
+  <path d="M451 327c-10-66 26-115 79-124 5 54-22 101-79 124Z" fill="#A4B57B"/>
+  <path d="M466 296c-5-42 14-74 45-85" stroke="#54754D" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="526" cy="202" r="22" fill="#E77B4C"/>
+  <circle cx="378" cy="240" r="19" fill="#E6B766"/>
+  <text x="450" y="457" fill="#63745B" font-family="Georgia,serif" font-size="24" text-anchor="middle">A little something delicious</text>
+</svg>

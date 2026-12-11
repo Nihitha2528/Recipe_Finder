@@ -1,0 +1,47 @@
+.details-main { min-height: 75vh; padding-top: 30px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; color: #77786e; font-size: 10px; }
+.back-link:hover { color: var(--green); }
+.recipe-detail { overflow: hidden; border: 1px solid #ebe9e1; border-radius: 12px; background: #fff; }
+.detail-hero { position: relative; height: clamp(240px, 37vw, 420px); overflow: hidden; background: #e8eadc; }
+.detail-hero img { width: 100%; height: 100%; object-fit: cover; }
+.detail-hero::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.52)); content: ""; }
+.detail-hero-label { position: absolute; z-index: 1; right: 28px; bottom: 25px; left: 30px; color: #fff; }
+.detail-hero-label .recipe-category { color: #e7eddc; }
+.detail-hero-label h1 { max-width: 740px; margin: 7px 0 0; font-family: var(--serif); font-size: clamp(32px, 5vw, 55px); font-weight: 500; line-height: 1.07; }
+.detail-content { padding: 29px clamp(20px, 5vw, 54px) 42px; }
+.detail-summary { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 25px; align-items: start; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.detail-summary p { max-width: 650px; margin: 0; color: #77786e; font-size: 12px; line-height: 1.8; }
+.detail-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; }
+.button-outline { border-color: #dcded5; background: #fff; color: var(--green); }
+.button-outline:hover { background: #f2f5ef; }
+.detail-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 21px 0; border-bottom: 1px solid var(--line); }
+.detail-stat { display: flex; align-items: center; gap: 10px; padding: 3px 14px; border-right: 1px solid var(--line); }
+.detail-stat:first-child { padding-left: 0; }
+.detail-stat:last-child { border-right: 0; }
+.detail-stat i { color: #8b9b7d; font-size: 15px; }
+.detail-stat span { display: block; color: #92938a; font-size: 8px; text-transform: uppercase; letter-spacing: .8px; }
+.detail-stat strong { display: block; margin-top: 4px; font-size: 11px; }
+.detail-columns { display: grid; grid-template-columns: minmax(230px,.72fr) minmax(0,1.3fr); gap: clamp(25px,5vw,65px); padding-top: 27px; }
+.detail-columns h2 { margin: 0 0 15px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.ingredient-list, .instruction-list { padding: 0; margin: 0; list-style: none; }
+.ingredient-list li { padding: 10px 0; display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid #f0efe9; color: #56574f; font-size: 10px; }
+.ingredient-list li span:last-child { color: #8d8e84; white-space: nowrap; }
+.instruction-list { counter-reset: step; }
+.instruction-list li { position: relative; min-height: 40px; padding: 0 0 18px 42px; color: #66675f; font-size: 11px; line-height: 1.8; counter-increment: step; }
+.instruction-list li::before { position: absolute; top: 0; left: 0; width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: #e9eee5; color: var(--green); font-size: 10px; font-weight: 700; content: counter(step); }
+.nutrition-panel { margin-top: 23px; padding: 15px 17px; border-radius: 8px; background: #f4f3ec; }
+.nutrition-panel h3 { margin: 0 0 9px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+.nutrition-panel p { margin: 0; color: #74756c; font-size: 10px; }
+.detail-loading { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #85867d; font-size: 11px; }
+.detail-loading .spinner { width: 23px; height: 23px; }
+.about-content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px,6vw,75px); }
+.about-photo { overflow: hidden; border-radius: 12px; background: #e8eadc; }
+.about-photo img { width: 100%; min-height: 340px; object-fit: cover; }
+.about-story h2 { margin: 12px 0; font-family: var(--serif); font-size: clamp(28px,4vw,40px); font-weight: 500; line-height: 1.15; }
+.about-story > p:not(.eyebrow), .privacy-section > p:last-child { color: #77786e; font-size: 12px; line-height: 1.9; }
+.about-story .button { margin-top: 10px; }
+.contact-section, .privacy-section { max-width: 850px; padding-top: 35px; padding-bottom: 38px; }
+.contact-section h2, .privacy-section h2 { margin-bottom: 12px; }
+.contact-section > p:last-child, .privacy-section > p:last-child { margin: 0; color: #77786e; font-size: 11px; line-height: 1.8; }
+.contact-section a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.privacy-section { padding-top: 20px; padding-bottom: 75px; }

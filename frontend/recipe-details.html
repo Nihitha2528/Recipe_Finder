@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Recipe ingredients, preparation details and step-by-step cooking instructions."><link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <title>Recipe Details — RecipeFinder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/details.css"><link rel="stylesheet" href="css/responsive.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="js/config.js"></script><script defer src="js/supabase.js"></script><script defer src="js/app.js"></script><script defer src="js/recipe-details.js"></script>
+  </head>
+  <body data-page="details">
+    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a><button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="recipes.html">Find Recipes</a><a class="nav-link" href="index.html#categories">Categories</a><a class="nav-link" href="favorites.html">My Favorites</a><a class="nav-link" href="about.html">About</a></nav><a class="header-auth" data-auth-link href="login.html">Login / Signup <i class="fa-solid fa-arrow-right"></i></a></header>
+    <main class="details-main page-section"><a class="back-link" href="recipes.html"><i class="fa-solid fa-arrow-left"></i> Back to recipes</a><div id="recipe-detail" class="recipe-detail"><div class="detail-loading"><span class="spinner"></span><p>Setting the table…</p></div></div><div class="recommendation-status" id="details-status" role="status" hidden></div></main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a><p class="footer-description">Good food starts with what you have.</p><nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="about.html#privacy">Privacy</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></nav><p class="copyright">© <span data-current-year></span> RecipeFinder</p></footer>
+  </body>
+</html>

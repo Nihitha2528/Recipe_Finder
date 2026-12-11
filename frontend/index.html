@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f2">
+    <meta name="description" content="Find delicious recipes from the ingredients already in your kitchen.">
+    <title>RecipeFinder — What can you cook today?</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/recipes.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/supabase.js"></script>
+    <script defer src="js/app.js"></script>
+    <script defer src="js/recipes.js"></script>
+    <script defer src="js/ingredients.js"></script>
+  </head>
+  <body data-page="home">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="RecipeFinder home"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a>
+      <button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="recipes.html">Find Recipes</a>
+        <a class="nav-link" href="#categories">Categories</a>
+        <a class="nav-link" href="favorites.html">My Favorites</a>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <a class="header-auth" data-auth-link href="login.html">Login / Signup <i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A little inspiration for your table</p>
+          <h1>What can you<br><span>cook today?</span></h1>
+          <p class="hero-description">Discover delicious recipes using ingredients already available in your kitchen.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#ingredient-search">Search ingredients <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="button button-quiet" href="recipes.html">Explore recipes <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+          <div class="hero-proof"><span class="proof-stars">★★★★★</span><span>Real recipes, made for real kitchens</span></div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=88" alt="Colorful fresh salad bowl with vegetables and grains">
+          <div class="hero-note"><span class="note-icon"><i class="fa-solid fa-leaf"></i></span><span><strong>Good food starts here</strong><small>Find a new favorite today</small></span></div>
+          <div class="hero-image-label">Fresh ideas, every day <span>✳</span></div>
+        </div>
+      </section>
+
+      <section class="ingredient-section page-section" id="ingredient-search">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR KITCHEN, YOUR INSPIRATION</p><h2>What ingredients do you have<span>?</span></h2></div>
+          <p class="section-aside">Add what’s on hand and we’ll find recipes worth making.</p>
+        </div>
+        <form class="ingredient-form" id="ingredient-form">
+          <label class="sr-only" for="ingredient-input">Enter an ingredient</label>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="ingredient-input" type="text" maxlength="60" placeholder="Type an ingredient, e.g. tomato" autocomplete="off">
+          <button class="button button-primary" type="submit">Add ingredient <i class="fa-solid fa-plus"></i></button>
+        </form>
+        <div class="ingredient-suggestions" aria-label="Suggested ingredients">
+          <span>Quick add:</span>
+          <button type="button" class="suggestion-chip" data-ingredient="Tomato">Tomato</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Onion">Onion</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Potato">Potato</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Rice">Rice</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Egg">Egg</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Milk">Milk</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Cheese">Cheese</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Chicken">Chicken</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Garlic">Garlic</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Bread">Bread</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Carrot">Carrot</button>
+          <button type="button" class="suggestion-chip" data-ingredient="Bell pepper">Bell pepper</button>
+        </div>
+        <div class="selected-ingredients" id="selected-ingredients" aria-live="polite">
+          <p class="selected-empty">Your ingredients will appear here.</p>
+        </div>
+        <div class="ingredient-submit-row">
+          <button class="button button-primary button-large" id="find-recipes" type="button">Find My Recipes <i class="fa-solid fa-arrow-right"></i></button>
+          <p class="ingredient-help"><i class="fa-regular fa-circle-check"></i> Add at least one ingredient to get started</p>
+        </div>
+        <div class="recommendation-status" id="recommendation-status" role="status" aria-live="polite" hidden></div>
+        <section class="recommendation-results" id="recommendation-results" aria-label="Recommended recipes" hidden>
+          <div class="section-heading compact-heading"><div><p class="eyebrow">A MATCH MADE IN YOUR KITCHEN</p><h2 id="recommendation-title">Recipes for your ingredients</h2></div><a class="text-link" href="recipes.html">Browse all recipes <i class="fa-solid fa-arrow-right"></i></a></div>
+          <div class="recipe-grid" id="recommendation-grid"></div>
+        </section>
+      </section>
+
+      <section class="category-section page-section" id="categories">
+        <div class="section-heading"><div><p class="eyebrow">FIND YOUR KIND OF DELICIOUS</p><h2>Browse by category<span>.</span></h2></div><a class="text-link" href="recipes.html">All recipes <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="category-grid" id="home-categories">
+          <a class="category-card category-breakfast" href="recipes.html?category=Breakfast"><span class="category-emoji">🍳</span><span><strong>Breakfast</strong><small>A bright start</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="category-card category-lunch" href="recipes.html?category=Lunch"><span class="category-emoji">🥗</span><span><strong>Lunch</strong><small>Midday favorites</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="category-card category-dinner" href="recipes.html?category=Dinner"><span class="category-emoji">🍝</span><span><strong>Dinner</strong><small>Gather around</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="category-card category-snacks" href="recipes.html?category=Snacks"><span class="category-emoji">🥑</span><span><strong>Snacks</strong><small>Little bites</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="category-card category-desserts" href="recipes.html?category=Desserts"><span class="category-emoji">🍓</span><span><strong>Desserts</strong><small>Something sweet</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="category-card category-vegetarian" href="recipes.html?category=Vegetarian"><span class="category-emoji">🥦</span><span><strong>Vegetarian</strong><small>Plant-forward</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="category-card category-nonveg" href="recipes.html?category=Non-Vegetarian"><span class="category-emoji">🍗</span><span><strong>Non-Vegetarian</strong><small>Hearty classics</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="category-card category-healthy" href="recipes.html?category=Healthy%20Food"><span class="category-emoji">🥬</span><span><strong>Healthy Food</strong><small>Feel-good food</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </section>
+
+      <section class="popular-section page-section">
+        <div class="section-heading"><div><p class="eyebrow">THE CROWD-PLEASERS</p><h2>Popular right now<span>.</span></h2></div><a class="text-link" href="recipes.html?sort=popularity">See all recipes <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="recipe-grid" id="popular-recipes"><div class="loading-card"><span class="spinner"></span> Finding the favorites…</div></div>
+      </section>
+
+      <section class="about-strip">
+        <div><p class="eyebrow">A BETTER WAY TO DECIDE WHAT’S FOR DINNER</p><h2>Less wondering.<br><span>More delicious.</span></h2></div>
+        <p>RecipeFinder turns what’s already in your kitchen into your next great meal. Simple ingredients, clear steps, and no complicated tools.</p>
+        <a class="button button-light" href="about.html">Our story <i class="fa-solid fa-arrow-right"></i></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a>
+      <p class="footer-description">Good food starts with what you have.</p>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="about.html#privacy">Privacy</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></nav>
+      <p class="copyright">© <span data-current-year></span> RecipeFinder</p>
+    </footer>
+  </body>
+</html>

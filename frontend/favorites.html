@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Your saved favorite recipes."><link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <title>My Favorites — RecipeFinder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/recipes.css"><link rel="stylesheet" href="css/responsive.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="js/config.js"></script><script defer src="js/supabase.js"></script><script defer src="js/app.js"></script><script defer src="js/favorites.js"></script>
+  </head>
+  <body data-page="favorites">
+    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a><button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="recipes.html">Find Recipes</a><a class="nav-link" href="index.html#categories">Categories</a><a class="nav-link active" href="favorites.html">My Favorites</a><a class="nav-link" href="about.html">About</a></nav><a class="header-auth" data-auth-link href="login.html">Login / Signup <i class="fa-solid fa-arrow-right"></i></a></header>
+    <main><section class="page-hero page-hero-simple"><p class="eyebrow">YOUR PERSONAL RECIPE BOX</p><h1>Good things,<br><span>saved for later.</span></h1><p>All the recipes you’ve tucked away, ready when you are.</p></section><section class="page-section favorites-section"><div class="profile-panel"><span class="profile-avatar" aria-hidden="true"><i class="fa-regular fa-user"></i></span><div><p class="eyebrow">YOUR RECIPEFINDER ACCOUNT</p><h2 id="profile-name">Your profile</h2><p id="profile-email"></p></div></div><div class="browse-summary"><p id="favorites-count" aria-live="polite"></p></div><div class="recipe-grid browse-grid" id="favorites-recipes"></div><div class="empty-state" id="favorites-empty" hidden><span class="empty-icon">♡</span><h2>Your recipe box is waiting</h2><p>Save a recipe you love and it’ll be right here.</p><a class="button button-primary" href="recipes.html">Explore recipes <i class="fa-solid fa-arrow-right"></i></a></div><div class="recommendation-status" id="favorites-status" role="status" hidden></div></section></main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a><p class="footer-description">Good food starts with what you have.</p><nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="about.html#privacy">Privacy</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></nav><p class="copyright">© <span data-current-year></span> RecipeFinder</p></footer>
+  </body>
+</html>

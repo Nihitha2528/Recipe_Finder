@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search and filter the RecipeFinder collection."><link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <title>Find Recipes — RecipeFinder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/recipes.css"><link rel="stylesheet" href="css/responsive.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="js/config.js"></script><script defer src="js/supabase.js"></script><script defer src="js/app.js"></script><script defer src="js/recipes.js"></script>
+  </head>
+  <body data-page="recipes">
+    <header class="site-header">
+      <a class="brand" href="index.html"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a><button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link active" href="recipes.html">Find Recipes</a><a class="nav-link" href="index.html#categories">Categories</a><a class="nav-link" href="favorites.html">My Favorites</a><a class="nav-link" href="about.html">About</a></nav>
+      <a class="header-auth" data-auth-link href="login.html">Login / Signup <i class="fa-solid fa-arrow-right"></i></a>
+    </header>
+    <main>
+      <section class="page-hero page-hero-recipes"><p class="eyebrow">A WORLD OF GOOD THINGS TO EAT</p><h1>Find your next<br><span>favorite recipe.</span></h1><p>Search by name or ingredient, then make it your own.</p></section>
+      <section class="browse-section page-section">
+        <form class="browse-search" id="browse-search"><label class="sr-only" for="recipe-search">Search recipes and ingredients</label><i class="fa-solid fa-magnifying-glass"></i><input id="recipe-search" type="search" placeholder="Search recipes or ingredients"><button class="button button-primary" type="submit">Search</button></form>
+        <div class="filter-toolbar">
+          <label>Category<select id="filter-category"><option value="">All categories</option></select></label>
+          <label>Cooking time<select id="filter-time"><option value="">Any time</option><option value="20">Under 20 min</option><option value="40">Under 40 min</option><option value="60">Under 60 min</option></select></label>
+          <label>Difficulty<select id="filter-difficulty"><option value="">Any difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+          <label>Diet<select id="filter-diet"><option value="">All recipes</option><option value="true">Vegetarian</option><option value="false">Non-vegetarian</option></select></label>
+          <label>Sort by<select id="filter-sort"><option value="popularity">Most popular</option><option value="name">Name A–Z</option><option value="match">Best ingredient match</option></select></label>
+        </div>
+        <div class="browse-summary"><p id="browse-count" aria-live="polite"></p><button class="text-button" id="reset-filters" type="button">Clear filters</button></div>
+        <div class="recipe-grid browse-grid" id="browse-recipes"></div>
+        <div class="empty-state" id="browse-empty" hidden><span class="empty-icon">🥄</span><h2>No recipes found</h2><p>Try a different search or clear some filters.</p></div>
+        <div class="recommendation-status" id="browse-status" role="status" hidden></div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">R</span><span>recipe<span class="brand-accent">finder</span></span></a><p class="footer-description">Good food starts with what you have.</p><nav class="footer-links" aria-label="Footer navigation"><a href="about.html">About</a><a href="about.html#contact">Contact</a><a href="about.html#privacy">Privacy</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a></nav><p class="copyright">© <span data-current-year></span> RecipeFinder</p></footer>
+  </body>
+</html>
